@@ -1,0 +1,10 @@
+# Rank the mapped objects by similarity to free text. Scores are not probabilities.
+string text
+uint32 top_k                      # 0 means 5
+---
+bool success
+string message
+uint32[] ids
+string[] labels
+float32[] scores
+geometry_msgs/Point[] positions

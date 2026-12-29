@@ -1,0 +1,5 @@
+string folder                     # empty: use the output_folder parameter
+---
+bool success
+string message
+uint32 objects

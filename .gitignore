@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+install/
+log/
+# Never commit data, weights, bags or full-size media.
+*.pt
+*.pth
+*.ts
+*.safetensors
+*.db3
+*.mcap
+*.bag
+*.npz
+*.tiff
+*.mp4

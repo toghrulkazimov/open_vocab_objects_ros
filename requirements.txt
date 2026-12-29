@@ -1,0 +1,3 @@
+# Only what this package adds to the vS-Graphs image. numpy 2 would break cv_bridge there.
+numpy<2
+ultralytics==8.4.68
