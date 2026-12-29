@@ -1,0 +1,30 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 18; 21; 28
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - {Class: rviz_default_plugins/PointCloud2, Name: Scene, Enabled: true, Topic: {Value: /ov_objects/scene, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable}, Style: Flat Squares, Size (m): 0.03, Color Transformer: RGB8, Alpha: 1}
+    - {Class: rviz_default_plugins/MarkerArray, Name: Objects, Enabled: true, Topic: {Value: /ov_objects/markers, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable}, Namespaces: {objects_points: false}}
+    - {Class: rviz_default_plugins/MarkerArray, Name: Changes, Enabled: true, Topic: {Value: /ov_objects/changes, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable}}
+    - {Class: rviz_default_plugins/MarkerArray, Name: Search result, Enabled: true, Topic: {Value: /ov_objects/query_result, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable}}
+    - {Class: rviz_default_plugins/Path, Name: Keyframes, Enabled: true, Color: 255; 255; 255, Topic: {Value: /vs_graphs/keyframe_list, Depth: 5}}
+    - {Class: rviz_default_plugins/Image, Name: Detections, Enabled: true, Topic: {Value: /ov_objects/detections_image, Depth: 5}}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current: {Class: rviz_default_plugins/Orbit, Name: Current View, Distance: 7, Pitch: 0.95, Yaw: 3.6, Focal Point: {X: 1.5, Y: 0, Z: -0.5}, Target Frame: map}
+Window Geometry:
+  Displays: {collapsed: true}
+  Hide Left Dock: true
+  Hide Right Dock: true
+  Width: 1920
+  Height: 1080
+  X: 0
+  Y: 0
