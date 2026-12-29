@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from .geometry import rotation_angle_deg
+
 log = logging.getLogger("ov_objects")
 TOLERANCE_NS = 1_000_000  # stamps pass through a double in vS-Graphs
 
@@ -63,8 +65,7 @@ class KeyframeStore:
         for k in set(old) & set(new):
             d = np.linalg.inv(old[k]) @ new[k]
             up.max_shift_m = max(up.max_shift_m, float(np.linalg.norm(new[k][:3, 3] - old[k][:3, 3])))
-            c = np.clip((np.trace(d[:3, :3]) - 1) / 2, -1, 1)
-            up.max_turn_deg = max(up.max_turn_deg, float(np.degrees(np.arccos(c))))
+            up.max_turn_deg = max(up.max_turn_deg, rotation_angle_deg(d[:3, :3]))
 
         if new and not up.reset:
             # Both poses must come from the same list, or a correction would leak in.
@@ -90,6 +91,22 @@ class KeyframeStore:
             key, step = self.anchors[key]
             T = step @ T
         return None
+
+
+class KeyframeSelector:
+    """Picks keyframes from a pose stream by how far the camera moved."""
+
+    def __init__(self, min_distance=0.05, min_angle_deg=5.0):
+        self.min_distance, self.min_angle, self.last = min_distance, min_angle_deg, None
+
+    def __call__(self, T):
+        if self.last is not None:
+            step = np.linalg.inv(self.last) @ T
+            if (np.linalg.norm(step[:3, 3]) < self.min_distance
+                    and rotation_angle_deg(step[:3, :3]) < self.min_angle):
+                return False
+        self.last = T
+        return True
 
 
 @dataclass

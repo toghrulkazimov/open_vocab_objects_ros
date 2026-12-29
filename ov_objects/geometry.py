@@ -75,15 +75,29 @@ def largest_cluster(points, radius):
     return labels == np.bincount(labels).argmax()
 
 
+def thin(points, limit):
+    """At most `limit` points, evenly picked. Points of an object are in voxel order."""
+    return points if len(points) <= limit else points[::int(np.ceil(len(points) / limit))]
+
+
+def share_near(points, tree, radius, limit=500):
+    """Share of `points` within `radius` of the points in a cKDTree, from an even sample."""
+    if len(points) == 0 or tree.n == 0:
+        return 0.0
+    d, _ = tree.query(thin(points, limit), distance_upper_bound=radius)
+    return float(np.isfinite(d).mean())
+
+
+def boxes_apart(a, b, gap):
+    """True if the bounding boxes (min, max) are more than `gap` apart on some axis."""
+    return (a[0] > b[1] + gap).any() or (b[0] > a[1] + gap).any()
+
+
 def overlap(a, b, radius):
     """Share of `a` lying within `radius` of `b`, and share of `b` near `a`."""
-    if len(a) == 0 or len(b) == 0:
+    if len(a) == 0 or len(b) == 0 or boxes_apart((a.min(0), a.max(0)), (b.min(0), b.max(0)), radius):
         return 0.0, 0.0
-    if (a.min(0) > b.max(0) + radius).any() or (b.min(0) > a.max(0) + radius).any():
-        return 0.0, 0.0
-    da, _ = cKDTree(b).query(a, distance_upper_bound=radius)
-    db, _ = cKDTree(a).query(b, distance_upper_bound=radius)
-    return float(np.isfinite(da).mean()), float(np.isfinite(db).mean())
+    return share_near(a, cKDTree(b), radius), share_near(b, cKDTree(a), radius)
 
 
 # Result of looking at an old place again. OUTSIDE includes missing depth.

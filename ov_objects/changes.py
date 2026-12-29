@@ -2,9 +2,10 @@
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from .association import Matcher, assign
-from .geometry import EMPTY, OCCLUDED, SURFACE, look_at, overlap
+from .geometry import EMPTY, OCCLUDED, SURFACE, boxes_apart, look_at, share_near, thin
 
 UNCHANGED, MOVED, NEW, GONE, NOT_REOBSERVED = "unchanged", "moved", "new", "gone", "not_reobserved"
 STATUSES = (UNCHANGED, MOVED, NEW, GONE, NOT_REOBSERVED)
@@ -17,6 +18,7 @@ class ChangeConfig:
     min_observed: float = 0.3  # share of a place that must be seen to judge it
     min_empty: float = 0.5    # share of the seen part that must be empty
     margin: float = 0.05      # metres the depth must lie beyond a point to call it empty
+    min_views: int = 5        # keyframes an object needs before a change is reported for it
 
 
 @dataclass
@@ -33,7 +35,9 @@ class Change:
 class Place:
     """What the other visit saw at the position of an object."""
 
-    def __init__(self, points, visit, config):
+    def __init__(self, points, visit, config, limit=600):
+        self.box, self.tree = (points.min(0), points.max(0)), cKDTree(points)
+        self.points = points = thin(points, limit)
         empty, surface, occluded = (np.zeros(len(points), dtype=int) for _ in range(3))
         for f in visit.frames:
             c = look_at(points, f.depth, visit.K, f.pose, margin=config.margin)
@@ -55,15 +59,17 @@ class Place:
         return "empty" if s["empty"] / (s["empty"] + s["surface"]) >= config.min_empty else "occupied"
 
 
-def same_place_score(a, b, seen_a, seen_b, near):
+def same_place_score(a: Place, b: Place, near):
     """Two-sided overlap over the parts that the other visit could see."""
-    pa = a.points[seen_a] if seen_a.sum() >= 10 else a.points
-    pb = b.points[seen_b] if seen_b.sum() >= 10 else b.points
-    fa, _ = overlap(pa, b.points, near)
-    if fa == 0:
+    if boxes_apart(a.box, b.box, near):
         return 0.0
-    fb, _ = overlap(pb, a.points, near)
-    return 2 * fa * fb / (fa + fb) if fb else 0.0
+    share = []
+    for x, y in ((a, b), (b, a)):
+        seen = x.points[x.observed] if x.observed.sum() >= 10 else x.points
+        share.append(share_near(seen, y.tree, near))
+        if share[-1] == 0:
+            return 0.0
+    return 2 * share[0] * share[1] / sum(share)
 
 
 def compare_visits(first, second, matcher: Matcher, config: ChangeConfig = None):
@@ -78,12 +84,21 @@ def compare_visits(first, second, matcher: Matcher, config: ChangeConfig = None)
     score = np.zeros((len(A), len(B)))
     for i, a in enumerate(A):
         for j, b in enumerate(B):
-            s = same_place_score(a, b, in_second[i].observed, in_first[j].observed, config.near)
+            s = same_place_score(in_second[i], in_first[j], config.near)
             if s >= config.same_place and matcher.compatible(a, b):
                 score[i, j] = s
     for i, j in assign(score, config.same_place):
         changes.append(Change(UNCHANGED, A[i].id, B[j].id, float(score[i, j]), float(distance[i, j])))
         left_a.discard(i)
+        left_b.discard(j)
+
+    # Scraps seen in a few keyframes cause most false reports, so they are not judged.
+    few = "mapped from too few views to judge"
+    for i in [i for i in left_a if A[i].views < config.min_views]:
+        changes.append(Change(NOT_REOBSERVED, A[i].id, None, reason=few))
+        left_a.discard(i)
+    for j in [j for j in left_b if B[j].views < config.min_views]:
+        changes.append(Change(NOT_REOBSERVED, None, B[j].id, reason=few))
         left_b.discard(j)
 
     # 2. The same object in another place.

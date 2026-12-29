@@ -5,9 +5,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from .association import Matcher, assign
-from .geometry import SURFACE, look_at, overlap, transform, voxel_downsample
+from .geometry import (SURFACE, boxes_apart, look_at, rotation_angle_deg, share_near, thin, transform,
+                       voxel_downsample)
 from .observations import KeyframeStore
 
 
@@ -16,6 +18,7 @@ class MapConfig:
     voxel: float = 0.025          # point spacing of an object
     near: float = 0.05            # two points this close count as the same place
     min_association: float = 0.3  # two-sided overlap needed to join an object
+    sure_overlap: float = 0.6     # nothing moves within a visit, so this much needs no other evidence
     merge_overlap: float = 0.6    # share of the smaller object that must lie on the larger one
     merge_cover: float = 0.4      # share of the visible larger object the smaller one must cover
     max_seen_together: float = 0.2  # objects often detected side by side are different
@@ -35,7 +38,21 @@ class MapObject:
 
     def touch(self):
         """Forget derived values after a change."""
-        self._votes = self._descriptor = self.points = None
+        self._votes = self._descriptor = None
+        self.set_points(None)
+
+    def set_points(self, points, used=None):
+        self.points = points
+        self.used = used or {}  # keyframe -> pose with which the points were placed
+        self._tree = None
+        self.box = (points.min(0), points.max(0)) if points is not None and len(points) else None
+        self.version = getattr(self, "version", 0) + 1
+
+    @property
+    def tree(self):
+        if self._tree is None:
+            self._tree = cKDTree(self.points)
+        return self._tree
 
     @property
     def views(self):
@@ -84,55 +101,85 @@ class SingleView:
 class ObjectMap:
     def __init__(self, matcher: Matcher, K, config: MapConfig = None):
         self.matcher, self.K, self.config = matcher, tuple(map(float, K)), config or MapConfig()
+        self.K_thin = tuple(k / self.config.depth_stride for k in self.K)
         self.keyframes = KeyframeStore()
         self.objects = []
         self.depths = {}
         self._next_id = 1
         self._since_merge = 0
+        self._distinct = {}  # pairs already found to be different, with their versions
 
     # Poses -----------------------------------------------------------------
     def update_keyframes(self, stamps, poses):
         up = self.keyframes.update(stamps, poses)
-        if up.removed or up.max_shift_m > 1e-4 or up.max_turn_deg > 1e-2:
+        if up.removed or up.max_shift_m > 1e-3 or up.max_turn_deg > 0.05:
             for o in self.objects:
-                o.points = None
+                if o.points is not None and self._outdated(o):
+                    o.set_points(None)
             if up.max_shift_m > self.config.merge_after_shift:
                 self.merge()
         return up
 
+    def _outdated(self, obj, metres=0.005, degrees=0.2):
+        """Has any keyframe of this object moved since its points were placed?"""
+        for k, old in obj.used.items():
+            new = self.keyframes.pose(k)
+            if new is None or np.abs(new[:3, 3] - old[:3, 3]).max() > metres:
+                return True
+            if np.abs(new[:3, :3] - old[:3, :3]).max() > np.radians(degrees) and \
+                    rotation_angle_deg(old[:3, :3].T @ new[:3, :3]) > degrees:
+                return True
+        return False
+
     def world_points(self, obj):
         if obj.points is None:
-            parts = [transform(T, o.points) for o in obj.observations
-                     if (T := self.keyframes.pose(o.keyframe)) is not None]
-            obj.points = voxel_downsample(np.concatenate(parts), self.config.voxel) if parts else np.zeros((0, 3))
+            used, parts = {}, []
+            for o in obj.observations:
+                T = self.keyframes.pose(o.keyframe)
+                if T is not None:
+                    used[o.keyframe] = T
+                    parts.append(transform(T, o.points))
+            obj.set_points(voxel_downsample(np.concatenate(parts), self.config.voxel) if parts
+                           else np.zeros((0, 3)), used)
         return obj.points
 
+    def _join(self, obj, observation, world, T):
+        """Add one observation without placing all earlier ones again."""
+        points, used = self.world_points(obj), obj.used
+        obj.observations.append(observation)
+        obj.touch()
+        if len(points):
+            obj.set_points(voxel_downsample(np.concatenate([points, world]), self.config.voxel),
+                           {**used, observation.keyframe: T})
+
     # Objects ---------------------------------------------------------------
-    def add_keyframe(self, key, observations, depth):
+    def add_keyframe(self, key, observations, depth, thinned=False):
         """Join the detections of one keyframe to the map. Returns the object of each."""
         T = self.keyframes.pose(key)
         if T is None or key in self.depths:
             return []
-        self.depths[key] = depth[::self.config.depth_stride, ::self.config.depth_stride].copy()
+        depth = depth if thinned else depth[::self.config.depth_stride, ::self.config.depth_stride].copy()
+        self.depths[key] = depth
         score = np.zeros((len(observations), len(self.objects)))
         worlds = [transform(T, o.points) for o in observations]
+        boxes = [(w.min(0), w.max(0)) for w in worlds]
+        trees = [cKDTree(w) for w in worlds]
         for j, obj in enumerate(self.objects):
             pts = self.world_points(obj)
-            if len(pts) == 0:
-                continue
-            lo, hi = pts.min(0) - self.config.near, pts.max(0) + self.config.near
-            near = [i for i, w in enumerate(worlds) if (w.min(0) <= hi).all() and (w.max(0) >= lo).all()]
+            near = [i for i, box in enumerate(boxes) if len(pts) and not boxes_apart(box, obj.box, self.config.near)]
             if not near:
                 continue
             # Only the part of the object this camera can see has to be covered.
-            visible = pts[look_at(pts, depth, self.K, T) == SURFACE]
+            sample = thin(pts, 1500)
+            visible = sample[look_at(sample, depth, self.K_thin, T) == SURFACE]
             for i in near:
-                if self.matcher.compatible(SingleView(observations[i]), obj):
-                    score[i, j] = self._two_sided(worlds[i], pts, visible)
+                s = self._two_sided(worlds[i], trees[i], obj, visible)
+                if s >= self.config.sure_overlap or (s >= self.config.min_association and
+                                                     self.matcher.compatible(SingleView(observations[i]), obj)):
+                    score[i, j] = s
         result = [None] * len(observations)
         for i, j in assign(score, self.config.min_association):
-            self.objects[j].observations.append(observations[i])
-            self.objects[j].touch()
+            self._join(self.objects[j], observations[i], worlds[i], T)
             result[i] = self.objects[j]
         for i, o in enumerate(observations):
             if result[i] is None:
@@ -144,51 +191,64 @@ class ObjectMap:
             self.merge()
         return result
 
-    def _two_sided(self, detection, pts, visible):
+    def _two_sided(self, detection, tree, obj, visible):
         """Harmonic mean of both coverages. A book on a table covers little of the table."""
-        inside, _ = overlap(detection, pts, self.config.near)
+        inside = share_near(detection, obj.tree, self.config.near)
         if inside == 0 or len(visible) < 10:
             return inside
-        _, covered = overlap(detection, visible, self.config.near)
+        covered = share_near(visible, tree, self.config.near)
         return 2 * inside * covered / (inside + covered) if covered else 0.0
 
     def merge(self):
         """Join duplicates: same place, compatible, and hardly ever detected side by side."""
         self._since_merge = 0
-        changed = True
-        while changed:
-            changed = False
-            for i, a in enumerate(self.objects):
-                for b in self.objects[i + 1:]:
-                    if self._duplicates(a, b):
-                        a.observations += b.observations
-                        a.touch()
-                        self.objects.remove(b)
-                        changed = True
-                        break
-                if changed:
-                    break
+        for o in self.objects:
+            self.world_points(o)
+        i = 0
+        while i < len(self.objects):
+            a = self.objects[i]
+            b = next((b for b in self.objects[i + 1:] if self._duplicates(a, b)), None)
+            if b is None:
+                i += 1
+                continue
+            a.observations += b.observations
+            a.touch()
+            self.world_points(a)
+            self.objects.remove(b)
+            i = 0  # the grown object may now touch an earlier one
+        alive = {o.id for o in self.objects}
+        self._distinct = {k: v for k, v in self._distinct.items() if k[0] in alive and k[1] in alive}
 
     def _duplicates(self, a, b):
-        pa, pb = self.world_points(a), self.world_points(b)
-        a_in_b, b_in_a = overlap(pa, pb, self.config.near)
+        versions = (a.version, b.version)
+        if self._distinct.get((a.id, b.id)) == versions:
+            return False
+        if self._same_thing(a, b):
+            return True
+        self._distinct[(a.id, b.id)] = versions
+        return False
+
+    def _same_thing(self, a, b):
+        if a.box is None or b.box is None or boxes_apart(a.box, b.box, self.config.near):
+            return False
+        a_in_b = share_near(a.points, b.tree, self.config.near)
+        b_in_a = share_near(b.points, a.tree, self.config.near)
         if max(a_in_b, b_in_a) < self.config.merge_overlap:
             return False
         fa, fb = ({o.keyframe for o in x.observations} for x in (a, b))
         if len(fa & fb) > self.config.max_seen_together * min(len(fa), len(fb)):
             return False
-        if not self.matcher.compatible(a, b):
-            return False
-        small, large, keys = (pa, pb, fa) if a_in_b >= b_in_a else (pb, pa, fb)
-        return self._cover(small, large, keys) >= self.config.merge_cover
+        small, large, keys = (a, b, fa) if a_in_b >= b_in_a else (b, a, fb)
+        cover = self._cover(small, large, keys)
+        return cover >= self.config.sure_overlap or (cover >= self.config.merge_cover and self.matcher.compatible(a, b))
 
     def _cover(self, small, large, keys):
         """Share of `large` that `small` covers, over what the views of `small` could see."""
-        K = tuple(k / self.config.depth_stride for k in self.K)
-        seen = np.zeros(len(large), dtype=bool)
+        points = thin(large.points, 1500)
+        seen = np.zeros(len(points), dtype=bool)
         for k in sorted(keys)[::max(1, len(keys) // 5)]:
-            seen |= look_at(large, self.depths[k], K, self.keyframes.pose(k)) == SURFACE
-        return overlap(large[seen], small, self.config.near)[0] if seen.sum() >= 10 else 1.0
+            seen |= look_at(points, self.depths[k], self.K_thin, self.keyframes.pose(k)) == SURFACE
+        return share_near(points[seen], small.tree, self.config.near) if seen.sum() >= 10 else 1.0
 
     def confirmed(self):
         return [o for o in self.objects if o.views >= self.config.min_views and len(self.world_points(o))]
@@ -199,8 +259,7 @@ class ObjectMap:
                                  o.descriptor, o.views, o.truth_id) for o in self.confirmed()]
         frames = [Frame(k, T @ p, self.depths[k]) for k in sorted(self.depths)
                   if (p := self.keyframes.pose(k)) is not None]
-        s = self.config.depth_stride
-        return Visit(objects, frames, tuple(k / s for k in self.K))
+        return Visit(objects, frames, self.K_thin)
 
 
 # Finished maps -------------------------------------------------------------

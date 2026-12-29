@@ -94,3 +94,12 @@ def test_identical_twins_are_paired_one_to_one_by_the_shorter_move():
     for mode in ("label", "appearance"):
         r = by_truth(*run(first, second, mode))
         assert r[(2, 2)] == MOVED and r[(5, 5)] == MOVED
+
+
+def test_a_scrap_seen_in_few_keyframes_is_not_reported_as_a_change():
+    v1, v2, changes = run([SHELF, CHAIR], [SHELF, CHAIR], "appearance")
+    v2.objects = [o for o in v2.objects if o.truth_id != 2]
+    chair = next(o for o in v1.objects if o.truth_id == 2)
+    chair.views = 4
+    c = next(c for c in compare_visits(v1, v2, Matcher("appearance")) if c.first == chair.id)
+    assert c.status == NOT_REOBSERVED and "too few views" in c.reason

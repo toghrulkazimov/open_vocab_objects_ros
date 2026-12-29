@@ -1,0 +1,50 @@
+# Settings shared by the live node and the offline scripts.
+# Thresholds were chosen with visit 1 and TUM only (scripts/tune*.py), before visit 2 was used.
+models:
+  detector: yoloe-26x-seg.pt
+  confidence: 0.25
+  image_size: 960
+  descriptor: siglip2-base-patch16-224
+  gpu_memory_fraction: 0.25     # the GPU is shared
+
+perception:
+  min_area: 100                 # mask pixels
+  max_iou: 0.6                  # masks overlapping more than this are duplicates
+  zmin: 0.3                     # metres
+  zmax: 5.0
+  min_points: 30                # after thinning to 2 cm
+  margin: 0.1                   # context around a crop, share of its size
+
+map:
+  voxel: 0.025
+  near: 0.05
+  min_association: 0.3
+  sure_overlap: 0.6             # within one visit this much overlap needs no other evidence
+  merge_overlap: 0.6
+  merge_cover: 0.4
+  max_seen_together: 0.2
+  min_views: 3
+  descriptor_views: 5
+  merge_every: 10
+  merge_after_shift: 0.05
+  depth_stride: 2
+
+matcher:
+  same_place_label: 0.2
+  same_place_similarity: 0.75
+  moved_label: 0.5
+  moved_similarity: 0.9
+  moved_distance: 0.5
+  distance_weight: 0.05
+  distance_scale: 5.0
+
+changes:
+  near: 0.05
+  same_place: 0.6
+  min_observed: 0.3
+  min_empty: 0.5
+  margin: 0.05
+  min_views: 5
+
+search:
+  prompt: "{}"

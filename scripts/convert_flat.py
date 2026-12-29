@@ -61,6 +61,10 @@ def main():
     Point, Quat = T["geometry_msgs/msg/Point"], T["geometry_msgs/msg/Quaternion"]
     Roi = T["sensor_msgs/msg/RegionOfInterest"]
     args.out.mkdir(parents=True, exist_ok=True)
+    # IDs whose masks may be cut out. Doors (class 14) are left to vS-Graphs. No names are kept.
+    ids = [int(r["InstanceID"]) for r in csv.DictReader(open(args.dataset / "groundtruth_labels.csv"))
+           if r["PanopticID"] == "1" and r["ClassID"] != "14"]
+    (args.out / "object_ids.json").write_text(json.dumps(ids))
 
     for run in args.runs:
         src, dst = args.dataset / run, args.out / run
