@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it, together with vS-Graphs and the datasets named in the README.
+title: open_vocab_objects_ros
+abstract: An open-vocabulary object layer and visit comparison on top of vS-Graphs.
+type: software
+authors:
+  - family-names: Kazimov
+    given-names: Toghrul
+    affiliation: University of Luxembourg, SnT
+license: AGPL-3.0-only
+version: 0.1.0
+repository-code: https://github.com/toghrulkazimov/open_vocab_objects_ros
