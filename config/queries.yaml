@@ -18,3 +18,13 @@
 - {text: "a place to sleep", kind: use, expected: [Bed b]}
 - {text: "something that tells the time", kind: use, expected: [Wall Clock a, Digital Clock a]}
 - {text: "a dog", kind: absent, expected: [], note: "not in the apartment: search always returns something"}
+# Second batch, added after the first run had no failure, to find the limits. Written before running it.
+- {batch: 2, text: "a light switch", kind: name, expected: [Dimmer a, Dimmer b]}
+- {batch: 2, text: "a dinner plate", kind: name, expected: [Plate b, Plate c]}
+- {batch: 2, text: "a drinking glass", kind: name, expected: [Tumblr a, Tumblr b]}
+- {batch: 2, text: "pink fruit on a plate", kind: description, expected: [Table Decor a]}
+- {batch: 2, text: "a picture with coloured triangles", kind: description, expected: [Picture e]}
+- {batch: 2, text: "a black and white portrait of a woman", kind: description, expected: [Picture b]}
+- {batch: 2, text: "a photo of city traffic at night", kind: description, expected: [Picture a]}
+- {batch: 2, text: "something to heat food", kind: use, expected: [Kitchen a]}
+- {batch: 2, text: "a bicycle", kind: absent, expected: []}

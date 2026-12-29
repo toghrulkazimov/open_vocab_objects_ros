@@ -1,0 +1,1132 @@
+[
+ {
+  "text": "a floor lamp",
+  "kind": "name",
+  "expected": [
+   "Floor Lamp a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 74,
+    "label": "lamp",
+    "similarity": 0.1435,
+    "true_object": "Floor Lamp a"
+   },
+   {
+    "id": 51,
+    "label": "chair",
+    "similarity": 0.1232,
+    "true_object": "several objects in one mask"
+   },
+   {
+    "id": 84,
+    "label": "lamp",
+    "similarity": 0.111,
+    "true_object": "Bed lamp b"
+   },
+   {
+    "id": 80,
+    "label": "chair",
+    "similarity": 0.1091,
+    "true_object": "several objects in one mask"
+   },
+   {
+    "id": 48,
+    "label": "chair",
+    "similarity": 0.1071,
+    "true_object": "several objects in one mask"
+   }
+  ]
+ },
+ {
+  "text": "a sofa",
+  "kind": "name",
+  "expected": [
+   "Sofa a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 60,
+    "label": "couch",
+    "similarity": 0.1362,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 68,
+    "label": "pillow",
+    "similarity": 0.1256,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 61,
+    "label": "pillow",
+    "similarity": 0.1231,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 70,
+    "label": "pillow",
+    "similarity": 0.1204,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 35,
+    "label": "office chair",
+    "similarity": 0.1196,
+    "true_object": "Office Chair base a"
+   }
+  ]
+ },
+ {
+  "text": "a laptop",
+  "kind": "name",
+  "expected": [
+   "Laptop a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 42,
+    "label": "laptop",
+    "similarity": 0.1466,
+    "true_object": "Laptop a"
+   },
+   {
+    "id": 36,
+    "label": "desk",
+    "similarity": 0.1254,
+    "true_object": "Table b"
+   },
+   {
+    "id": 50,
+    "label": "keyboard",
+    "similarity": 0.122,
+    "true_object": "Laptop a"
+   },
+   {
+    "id": 48,
+    "label": "chair",
+    "similarity": 0.1189,
+    "true_object": "several objects in one mask"
+   },
+   {
+    "id": 98,
+    "label": "book",
+    "similarity": 0.1003,
+    "true_object": "Stack of Books f"
+   }
+  ]
+ },
+ {
+  "text": "a coffee machine",
+  "kind": "name",
+  "expected": [
+   "Coffee Machine a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 33,
+    "label": "toaster",
+    "similarity": 0.1247,
+    "true_object": "Coffee Machine a"
+   },
+   {
+    "id": 24,
+    "label": "oven",
+    "similarity": 0.078,
+    "true_object": "Kitchen a"
+   },
+   {
+    "id": 6,
+    "label": "counter",
+    "similarity": 0.0742,
+    "true_object": "Kitchen a"
+   },
+   {
+    "id": 25,
+    "label": "shelf",
+    "similarity": 0.0673,
+    "true_object": "Kitchen a"
+   },
+   {
+    "id": 98,
+    "label": "book",
+    "similarity": 0.0669,
+    "true_object": "Stack of Books f"
+   }
+  ]
+ },
+ {
+  "text": "a wall clock",
+  "kind": "name",
+  "expected": [
+   "Wall Clock a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 14,
+    "label": "clock",
+    "similarity": 0.1522,
+    "true_object": "Wall Clock a"
+   },
+   {
+    "id": 105,
+    "label": "clock",
+    "similarity": 0.1063,
+    "true_object": "Digital Clock a"
+   },
+   {
+    "id": 92,
+    "label": "cabinet",
+    "similarity": 0.0956,
+    "true_object": "part of the building"
+   },
+   {
+    "id": 43,
+    "label": "picture",
+    "similarity": 0.0869,
+    "true_object": "Picture f"
+   },
+   {
+    "id": 18,
+    "label": "picture",
+    "similarity": 0.0857,
+    "true_object": "Picture d"
+   }
+  ]
+ },
+ {
+  "text": "a television",
+  "kind": "name",
+  "expected": [
+   "TV a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 53,
+    "label": "tv",
+    "similarity": 0.1373,
+    "true_object": "TV a"
+   },
+   {
+    "id": 69,
+    "label": "shelf",
+    "similarity": 0.126,
+    "true_object": "part of the building"
+   },
+   {
+    "id": 55,
+    "label": "remote",
+    "similarity": 0.1159,
+    "true_object": "Remote a"
+   },
+   {
+    "id": 43,
+    "label": "picture",
+    "similarity": 0.1019,
+    "true_object": "Picture f"
+   },
+   {
+    "id": 105,
+    "label": "clock",
+    "similarity": 0.0998,
+    "true_object": "Digital Clock a"
+   }
+  ]
+ },
+ {
+  "text": "a remote control",
+  "kind": "name",
+  "expected": [
+   "Remote a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 55,
+    "label": "remote",
+    "similarity": 0.1557,
+    "true_object": "Remote a"
+   },
+   {
+    "id": 57,
+    "label": "coffee table",
+    "similarity": 0.0976,
+    "true_object": "Coffee table a"
+   },
+   {
+    "id": 98,
+    "label": "book",
+    "similarity": 0.0945,
+    "true_object": "Stack of Books f"
+   },
+   {
+    "id": 105,
+    "label": "clock",
+    "similarity": 0.0903,
+    "true_object": "Digital Clock a"
+   },
+   {
+    "id": 91,
+    "label": "book",
+    "similarity": 0.0838,
+    "true_object": "Journal a"
+   }
+  ]
+ },
+ {
+  "text": "a black office chair",
+  "kind": "description",
+  "expected": [
+   "Office Chair base a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 35,
+    "label": "office chair",
+    "similarity": 0.127,
+    "true_object": "Office Chair base a"
+   },
+   {
+    "id": 19,
+    "label": "chair",
+    "similarity": 0.1082,
+    "true_object": "Chair b"
+   },
+   {
+    "id": 84,
+    "label": "lamp",
+    "similarity": 0.101,
+    "true_object": "Bed lamp b"
+   },
+   {
+    "id": 3,
+    "label": "chair",
+    "similarity": 0.0998,
+    "true_object": "Chair a"
+   },
+   {
+    "id": 48,
+    "label": "chair",
+    "similarity": 0.0984,
+    "true_object": "several objects in one mask"
+   }
+  ]
+ },
+ {
+  "text": "a white coffee cup",
+  "kind": "description",
+  "expected": [
+   "Cup a",
+   "Cup c"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 17,
+    "label": "bowl",
+    "similarity": 0.1266,
+    "true_object": "Cup c"
+   },
+   {
+    "id": 64,
+    "label": "bowl",
+    "similarity": 0.1098,
+    "true_object": "Cup a"
+   },
+   {
+    "id": 15,
+    "label": "table",
+    "similarity": 0.0961,
+    "true_object": "Table a"
+   },
+   {
+    "id": 115,
+    "label": "vase",
+    "similarity": 0.0931,
+    "true_object": "Plant a"
+   },
+   {
+    "id": 12,
+    "label": "lamp",
+    "similarity": 0.0837,
+    "true_object": "Ceiling lamp a"
+   }
+  ]
+ },
+ {
+  "text": "an orange cushion",
+  "kind": "description",
+  "expected": [
+   "Sofa a"
+  ],
+  "note": "the cushion is part of the sofa in the dataset, so this one is checked by eye",
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 63,
+    "label": "pillow",
+    "similarity": 0.1689,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 68,
+    "label": "pillow",
+    "similarity": 0.1373,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 58,
+    "label": "pillow",
+    "similarity": 0.1052,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 60,
+    "label": "couch",
+    "similarity": 0.0937,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 61,
+    "label": "pillow",
+    "similarity": 0.0937,
+    "true_object": "Sofa a"
+   }
+  ]
+ },
+ {
+  "text": "a small green plant",
+  "kind": "description",
+  "expected": [
+   "Plant a",
+   "Decor b"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 88,
+    "label": "potted plant",
+    "similarity": 0.119,
+    "true_object": "Plant a"
+   },
+   {
+    "id": 90,
+    "label": "vase",
+    "similarity": 0.1132,
+    "true_object": "Plant a"
+   },
+   {
+    "id": 115,
+    "label": "vase",
+    "similarity": 0.1103,
+    "true_object": "Plant a"
+   },
+   {
+    "id": 103,
+    "label": "potted plant",
+    "similarity": 0.0749,
+    "true_object": "Decor b"
+   },
+   {
+    "id": 96,
+    "label": "lamp",
+    "similarity": 0.0637,
+    "true_object": "Ceiling lamp k"
+   }
+  ]
+ },
+ {
+  "text": "a round wooden table",
+  "kind": "description",
+  "expected": [
+   "Table a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 15,
+    "label": "table",
+    "similarity": 0.1424,
+    "true_object": "Table a"
+   },
+   {
+    "id": 100,
+    "label": "stool",
+    "similarity": 0.1195,
+    "true_object": "several objects in one mask"
+   },
+   {
+    "id": 79,
+    "label": "stool",
+    "similarity": 0.1096,
+    "true_object": "several objects in one mask"
+   },
+   {
+    "id": 83,
+    "label": "end table",
+    "similarity": 0.1065,
+    "true_object": "Bed table b"
+   },
+   {
+    "id": 97,
+    "label": "chair",
+    "similarity": 0.1018,
+    "true_object": "several objects in one mask"
+   }
+  ]
+ },
+ {
+  "text": "something to read",
+  "kind": "use",
+  "expected": [
+   "Journal a",
+   "Journal c",
+   "Stack of Books a",
+   "Stack of Books b",
+   "Stack of Books c",
+   "Stack of Books d",
+   "Stack of Books e",
+   "Stack of Books f"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 62,
+    "label": "book",
+    "similarity": 0.1092,
+    "true_object": "Journal c"
+   },
+   {
+    "id": 59,
+    "label": "book",
+    "similarity": 0.1044,
+    "true_object": "Journal c"
+   },
+   {
+    "id": 91,
+    "label": "book",
+    "similarity": 0.0994,
+    "true_object": "Journal a"
+   },
+   {
+    "id": 92,
+    "label": "cabinet",
+    "similarity": 0.091,
+    "true_object": "part of the building"
+   },
+   {
+    "id": 97,
+    "label": "chair",
+    "similarity": 0.0851,
+    "true_object": "several objects in one mask"
+   }
+  ]
+ },
+ {
+  "text": "something to sit on",
+  "kind": "use",
+  "expected": [
+   "Chair a",
+   "Chair b",
+   "Sofa a",
+   "Office Chair base a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 19,
+    "label": "chair",
+    "similarity": 0.1156,
+    "true_object": "Chair b"
+   },
+   {
+    "id": 35,
+    "label": "office chair",
+    "similarity": 0.1131,
+    "true_object": "Office Chair base a"
+   },
+   {
+    "id": 79,
+    "label": "stool",
+    "similarity": 0.1038,
+    "true_object": "several objects in one mask"
+   },
+   {
+    "id": 5,
+    "label": "chair",
+    "similarity": 0.1031,
+    "true_object": "Chair a"
+   },
+   {
+    "id": 36,
+    "label": "desk",
+    "similarity": 0.1016,
+    "true_object": "Table b"
+   }
+  ]
+ },
+ {
+  "text": "something to make coffee with",
+  "kind": "use",
+  "expected": [
+   "Coffee Machine a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 33,
+    "label": "toaster",
+    "similarity": 0.1066,
+    "true_object": "Coffee Machine a"
+   },
+   {
+    "id": 17,
+    "label": "bowl",
+    "similarity": 0.0972,
+    "true_object": "Cup c"
+   },
+   {
+    "id": 15,
+    "label": "table",
+    "similarity": 0.0957,
+    "true_object": "Table a"
+   },
+   {
+    "id": 13,
+    "label": "lamp",
+    "similarity": 0.0841,
+    "true_object": "Ceiling lamp b"
+   },
+   {
+    "id": 6,
+    "label": "counter",
+    "similarity": 0.0824,
+    "true_object": "Kitchen a"
+   }
+  ]
+ },
+ {
+  "text": "a place to sleep",
+  "kind": "use",
+  "expected": [
+   "Bed b"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 39,
+    "label": "bed",
+    "similarity": 0.1171,
+    "true_object": "Bed b"
+   },
+   {
+    "id": 83,
+    "label": "end table",
+    "similarity": 0.1105,
+    "true_object": "Bed table b"
+   },
+   {
+    "id": 86,
+    "label": "pillow",
+    "similarity": 0.1012,
+    "true_object": "Bed b"
+   },
+   {
+    "id": 71,
+    "label": "pillow",
+    "similarity": 0.098,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 68,
+    "label": "pillow",
+    "similarity": 0.0969,
+    "true_object": "Sofa a"
+   }
+  ]
+ },
+ {
+  "text": "something that tells the time",
+  "kind": "use",
+  "expected": [
+   "Wall Clock a",
+   "Digital Clock a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 14,
+    "label": "clock",
+    "similarity": 0.135,
+    "true_object": "Wall Clock a"
+   },
+   {
+    "id": 105,
+    "label": "clock",
+    "similarity": 0.1082,
+    "true_object": "Digital Clock a"
+   },
+   {
+    "id": 43,
+    "label": "picture",
+    "similarity": 0.0899,
+    "true_object": "Picture f"
+   },
+   {
+    "id": 12,
+    "label": "lamp",
+    "similarity": 0.0883,
+    "true_object": "Ceiling lamp a"
+   },
+   {
+    "id": 47,
+    "label": "lamp",
+    "similarity": 0.0868,
+    "true_object": "Ceiling lamp j"
+   }
+  ]
+ },
+ {
+  "text": "a dog",
+  "kind": "absent",
+  "expected": [],
+  "note": "not in the apartment: search always returns something",
+  "mapped": false,
+  "first_correct_rank": null,
+  "results": [
+   {
+    "id": 35,
+    "label": "office chair",
+    "similarity": 0.0609,
+    "true_object": "Office Chair base a"
+   },
+   {
+    "id": 8,
+    "label": "sink",
+    "similarity": 0.0591,
+    "true_object": "Kitchen a"
+   },
+   {
+    "id": 47,
+    "label": "lamp",
+    "similarity": 0.0587,
+    "true_object": "Ceiling lamp j"
+   },
+   {
+    "id": 71,
+    "label": "pillow",
+    "similarity": 0.0562,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 12,
+    "label": "lamp",
+    "similarity": 0.0558,
+    "true_object": "Ceiling lamp a"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a light switch",
+  "kind": "name",
+  "expected": [
+   "Dimmer a",
+   "Dimmer b"
+  ],
+  "mapped": false,
+  "first_correct_rank": null,
+  "results": [
+   {
+    "id": 33,
+    "label": "toaster",
+    "similarity": 0.0982,
+    "true_object": "Coffee Machine a"
+   },
+   {
+    "id": 98,
+    "label": "book",
+    "similarity": 0.0919,
+    "true_object": "Stack of Books f"
+   },
+   {
+    "id": 18,
+    "label": "picture",
+    "similarity": 0.0899,
+    "true_object": "Picture d"
+   },
+   {
+    "id": 108,
+    "label": "cabinet",
+    "similarity": 0.0897,
+    "true_object": "part of the building"
+   },
+   {
+    "id": 29,
+    "label": "shelf",
+    "similarity": 0.0896,
+    "true_object": "Kitchen a"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a dinner plate",
+  "kind": "name",
+  "expected": [
+   "Plate b",
+   "Plate c"
+  ],
+  "mapped": false,
+  "first_correct_rank": null,
+  "results": [
+   {
+    "id": 13,
+    "label": "lamp",
+    "similarity": 0.0837,
+    "true_object": "Ceiling lamp b"
+   },
+   {
+    "id": 17,
+    "label": "bowl",
+    "similarity": 0.0834,
+    "true_object": "Cup c"
+   },
+   {
+    "id": 15,
+    "label": "table",
+    "similarity": 0.0823,
+    "true_object": "Table a"
+   },
+   {
+    "id": 12,
+    "label": "lamp",
+    "similarity": 0.0781,
+    "true_object": "Ceiling lamp a"
+   },
+   {
+    "id": 96,
+    "label": "lamp",
+    "similarity": 0.0728,
+    "true_object": "Ceiling lamp k"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a drinking glass",
+  "kind": "name",
+  "expected": [
+   "Tumblr a",
+   "Tumblr b"
+  ],
+  "mapped": false,
+  "first_correct_rank": null,
+  "results": [
+   {
+    "id": 13,
+    "label": "lamp",
+    "similarity": 0.0814,
+    "true_object": "Ceiling lamp b"
+   },
+   {
+    "id": 64,
+    "label": "bowl",
+    "similarity": 0.0804,
+    "true_object": "Cup a"
+   },
+   {
+    "id": 115,
+    "label": "vase",
+    "similarity": 0.0801,
+    "true_object": "Plant a"
+   },
+   {
+    "id": 17,
+    "label": "bowl",
+    "similarity": 0.0728,
+    "true_object": "Cup c"
+   },
+   {
+    "id": 15,
+    "label": "table",
+    "similarity": 0.0717,
+    "true_object": "Table a"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "pink fruit on a plate",
+  "kind": "description",
+  "expected": [
+   "Table Decor a"
+  ],
+  "mapped": false,
+  "first_correct_rank": null,
+  "results": [
+   {
+    "id": 15,
+    "label": "table",
+    "similarity": 0.0775,
+    "true_object": "Table a"
+   },
+   {
+    "id": 62,
+    "label": "book",
+    "similarity": 0.036,
+    "true_object": "Journal c"
+   },
+   {
+    "id": 13,
+    "label": "lamp",
+    "similarity": 0.031,
+    "true_object": "Ceiling lamp b"
+   },
+   {
+    "id": 59,
+    "label": "book",
+    "similarity": 0.0308,
+    "true_object": "Journal c"
+   },
+   {
+    "id": 17,
+    "label": "bowl",
+    "similarity": 0.0267,
+    "true_object": "Cup c"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a picture with coloured triangles",
+  "kind": "description",
+  "expected": [
+   "Picture e"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 38,
+    "label": "picture",
+    "similarity": 0.1683,
+    "true_object": "Picture e"
+   },
+   {
+    "id": 59,
+    "label": "book",
+    "similarity": 0.0891,
+    "true_object": "Journal c"
+   },
+   {
+    "id": 43,
+    "label": "picture",
+    "similarity": 0.0857,
+    "true_object": "Picture f"
+   },
+   {
+    "id": 18,
+    "label": "picture",
+    "similarity": 0.0841,
+    "true_object": "Picture d"
+   },
+   {
+    "id": 91,
+    "label": "book",
+    "similarity": 0.0784,
+    "true_object": "Journal a"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a black and white portrait of a woman",
+  "kind": "description",
+  "expected": [
+   "Picture b"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 20,
+    "label": "picture",
+    "similarity": 0.146,
+    "true_object": "Picture b"
+   },
+   {
+    "id": 71,
+    "label": "pillow",
+    "similarity": 0.0775,
+    "true_object": "Sofa a"
+   },
+   {
+    "id": 86,
+    "label": "pillow",
+    "similarity": 0.0684,
+    "true_object": "Bed b"
+   },
+   {
+    "id": 96,
+    "label": "lamp",
+    "similarity": 0.0611,
+    "true_object": "Ceiling lamp k"
+   },
+   {
+    "id": 85,
+    "label": "pillow",
+    "similarity": 0.061,
+    "true_object": "Bed b"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a photo of city traffic at night",
+  "kind": "description",
+  "expected": [
+   "Picture a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 1,
+  "results": [
+   {
+    "id": 67,
+    "label": "picture",
+    "similarity": 0.1282,
+    "true_object": "Picture a"
+   },
+   {
+    "id": 98,
+    "label": "book",
+    "similarity": 0.0572,
+    "true_object": "Stack of Books f"
+   },
+   {
+    "id": 43,
+    "label": "picture",
+    "similarity": 0.0495,
+    "true_object": "Picture f"
+   },
+   {
+    "id": 18,
+    "label": "picture",
+    "similarity": 0.0475,
+    "true_object": "Picture d"
+   },
+   {
+    "id": 85,
+    "label": "pillow",
+    "similarity": 0.0462,
+    "true_object": "Bed b"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "something to heat food",
+  "kind": "use",
+  "expected": [
+   "Kitchen a"
+  ],
+  "mapped": true,
+  "first_correct_rank": 2,
+  "results": [
+   {
+    "id": 98,
+    "label": "book",
+    "similarity": 0.0803,
+    "true_object": "Stack of Books f"
+   },
+   {
+    "id": 24,
+    "label": "oven",
+    "similarity": 0.0799,
+    "true_object": "Kitchen a"
+   },
+   {
+    "id": 6,
+    "label": "counter",
+    "similarity": 0.079,
+    "true_object": "Kitchen a"
+   },
+   {
+    "id": 33,
+    "label": "toaster",
+    "similarity": 0.0762,
+    "true_object": "Coffee Machine a"
+   },
+   {
+    "id": 91,
+    "label": "book",
+    "similarity": 0.0743,
+    "true_object": "Journal a"
+   }
+  ]
+ },
+ {
+  "batch": 2,
+  "text": "a bicycle",
+  "kind": "absent",
+  "expected": [],
+  "mapped": false,
+  "first_correct_rank": null,
+  "results": [
+   {
+    "id": 84,
+    "label": "lamp",
+    "similarity": 0.0954,
+    "true_object": "Bed lamp b"
+   },
+   {
+    "id": 96,
+    "label": "lamp",
+    "similarity": 0.0622,
+    "true_object": "Ceiling lamp k"
+   },
+   {
+    "id": 47,
+    "label": "lamp",
+    "similarity": 0.0605,
+    "true_object": "Ceiling lamp j"
+   },
+   {
+    "id": 12,
+    "label": "lamp",
+    "similarity": 0.0587,
+    "true_object": "Ceiling lamp a"
+   },
+   {
+    "id": 51,
+    "label": "chair",
+    "similarity": 0.0583,
+    "true_object": "several objects in one mask"
+   }
+  ]
+ }
+]
