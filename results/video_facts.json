@@ -1,0 +1,69 @@
+{
+ "search": [
+  [
+   "something to read",
+   [
+    [
+     "book",
+     0.127
+    ],
+    [
+     "bookshelf",
+     0.103
+    ],
+    [
+     "bookshelf",
+     0.099
+    ]
+   ]
+  ],
+  [
+   "an orange cushion",
+   [
+    [
+     "pillow",
+     0.164
+    ],
+    [
+     "pillow",
+     0.141
+    ],
+    [
+     "couch",
+     0.113
+    ]
+   ]
+  ],
+  [
+   "something that tells the time",
+   [
+    [
+     "clock",
+     0.138
+    ],
+    [
+     "clock",
+     0.124
+    ],
+    [
+     "bookshelf",
+     0.097
+    ]
+   ]
+  ]
+ ],
+ "changes": {
+  "moved": [
+   22,
+   9
+  ],
+  "new": [
+   6,
+   1
+  ],
+  "gone": [
+   8,
+   0
+  ]
+ }
+}

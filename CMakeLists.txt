@@ -21,8 +21,8 @@ ament_python_install_package(ov_objects)
 
 # Installed as programs with "env python3", so nodes use the active environment (and
 # therefore torch) instead of the interpreter that runs colcon.
-file(GLOB NODES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} nodes/*.py)
-file(GLOB SCRIPTS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} scripts/*.py scripts/*.sh)
+file(GLOB NODES CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} nodes/*.py)
+file(GLOB SCRIPTS CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} scripts/*.py scripts/*.sh)
 install(PROGRAMS ${NODES} ${SCRIPTS} DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 
