@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score the three matchers on both mask sources and write every table of the results.
 
-evaluate.py ~/ov_objects_data            writes results/evaluation.json and results/tables.md
+evaluate.py ~/ov_objects_data            writes results/evaluation.json, tables.md and the figures
 evaluate.py ~/ov_objects_data --noise    also results/pose_noise.json (about 2 minutes)
 
 Every matcher runs on the same saved keyframes, masks and descriptors.
@@ -24,6 +24,10 @@ from ov_objects.changes import STATUSES, compare_visits  # noqa: E402
 from ov_objects.config import Config  # noqa: E402
 from ov_objects.evaluation import map_quality, score_changes  # noqa: E402
 from ov_objects.recording import Recording  # noqa: E402
+
+sys.path.insert(0, str(REPO / "scripts"))
+import update_docs  # noqa: E402
+from plot_results import draw  # noqa: E402
 
 FROZEN = "960d419"  # thresholds and vocabulary, committed before visit 2 was used
 SOURCES = {"truth": "true masks", "yoloe": "YOLOE masks"}
@@ -76,12 +80,30 @@ def run(job):
     result["measured"] = score_changes(*visits, changes, measured)
     result["statuses"] = {s: sum(c.status == s for c in changes) for s in STATUSES}
     result["map_quality"] = quality
+    if mode == "appearance":
+        result["lookalikes"] = lookalikes(visits, [i for i, k in measured.items() if k == "moved"])
     tables = [{o.id: o for o in v.objects} for v in visits]
     result["changes"] = [{**dataclasses.asdict(c), **{
         f"{k}_{n}": getattr(t[i], k) if i is not None else None
         for n, t, i in ((1, tables[0], c.first), (2, tables[1], c.second)) for k in ("label", "truth_id", "views")}}
         for c in changes]
     return job[1:], result
+
+
+def lookalikes(visits, moved):
+    """For every moved object: how similar is it to itself in visit 2, and to the best other object?"""
+    main = [{}, {}]
+    for best, v in zip(main, visits):
+        for o in sorted(v.objects, key=lambda o: len(o.points)):
+            best[o.truth_id] = o
+    rows = []
+    for t in moved:
+        if t in main[0] and t in main[1]:
+            d = main[0][t].descriptor
+            others = {i: float(d @ o.descriptor) for i, o in main[1].items() if i != t and i >= 0}
+            i = max(others, key=others.get)
+            rows.append({"truth": t, "itself": round(float(d @ main[1][t].descriptor), 3), "other": i, "other_similarity": round(others[i], 3)})
+    return rows
 
 
 def table(rows, head):
@@ -126,6 +148,11 @@ def make_tables(runs, truth):
     out += [table(rows, ["Masks", "Matcher", "Map objects (visit 1 / 2)", "True objects covered", "Duplicates",
                          "Separate parts", "Wrongly merged"])]
     names = {int(k): v for k, v in truth["names"].items()}
+    rows = [[names[a["truth"]], names.get(a["other"], "the building")] + [f"{x[k]:.3f}" for x in (a, b) for k in ("itself", "other_similarity")]
+            for a in runs["truth", "appearance"]["lookalikes"] for b in runs["yoloe", "appearance"]["lookalikes"] if a["truth"] == b["truth"]]
+    out += ["", "## Moved objects and their lookalikes", "",
+            table(rows, ["Moved object", "Most similar other object (true masks)", "Similarity to itself, true masks",
+                         "to the best other object", "Similarity to itself, YOLOE masks", "to the best other object"])]
     for s in SOURCES:
         out += ["", f"## Every changed object, {SOURCES[s]}", ""]
         rows = []
@@ -180,6 +207,14 @@ def main():
     if args.noise:
         noise = [{"masks": s, "matcher": m, "drift_rms_m": d, "seed": k, **r["measured"]["counts"]} for (s, m, d, k), r in done.items()]
         (args.out / "pose_noise.json").write_text(json.dumps(noise, indent=0) + "\n")
+    live = args.data / "runs/live_tum"
+    if live.exists():
+        found = {k: json.loads((live / f"{k}.json").read_text()) for k in ("recording", "trajectory_error", "reanchoring")}
+        found["playback"] = (live / "playback.txt").read_text().strip()
+        (args.out / "live_tum.json").write_text(json.dumps(found, indent=1) + "\n")
+    draw(args.out)
+    if args.out.resolve() == REPO / "results":
+        update_docs.main()
     print(text)
     print(f"{len(jobs)} runs in {time.time() - start:.0f} s, written to {args.out}")
 

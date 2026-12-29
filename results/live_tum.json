@@ -1,0 +1,102 @@
+{
+ "recording": {
+  "source": "yoloe",
+  "matcher": "appearance",
+  "keyframes": 289,
+  "keyframes_dropped": 0,
+  "keyframes_waiting": 0,
+  "keyframe_list_resets": 0,
+  "valid": true,
+  "observations": 2686,
+  "objects": 68,
+  "seconds_per_keyframe": {
+   "perception": 0.169,
+   "mapping": 0.0817,
+   "publishing": 0.0217
+  },
+  "longest_queue": 41,
+  "keyframe_topic": "/vs_graphs/keyframe_list",
+  "detector": "yoloe-26x-seg.pt"
+ },
+ "trajectory_error": {
+  "keyframes_final": {
+   "poses": 286,
+   "span_s": 84.5,
+   "truth_span_s": 87.1,
+   "path_length_m": 21.54,
+   "aligned_full_trajectory": {
+    "translation_m": {
+     "rmse": 0.0125,
+     "median": 0.0095,
+     "max": 0.0287
+    },
+    "rotation_deg": {
+     "rmse": 0.6498,
+     "median": 0.5935,
+     "max": 1.6139
+    }
+   },
+   "aligned_first_pose": {
+    "translation_m": {
+     "rmse": 0.0205,
+     "median": 0.0191,
+     "max": 0.0342
+    },
+    "rotation_deg": {
+     "rmse": 0.6881,
+     "median": 0.6388,
+     "max": 1.4585
+    }
+   }
+  },
+  "camera_poses": {
+   "poses": 2453,
+   "span_s": 86.7,
+   "truth_span_s": 87.1,
+   "path_length_m": 22.12,
+   "aligned_full_trajectory": {
+    "translation_m": {
+     "rmse": 0.0155,
+     "median": 0.0113,
+     "max": 0.0444
+    },
+    "rotation_deg": {
+     "rmse": 0.6916,
+     "median": 0.6047,
+     "max": 1.8001
+    }
+   },
+   "aligned_first_pose": {
+    "translation_m": {
+     "rmse": 0.0193,
+     "median": 0.0172,
+     "max": 0.0503
+    },
+    "rotation_deg": {
+     "rmse": 0.6809,
+     "median": 0.5967,
+     "max": 1.6914
+    }
+   }
+  }
+ },
+ "reanchoring": {
+  "keyframes_mapped": 289,
+  "keyframes_with_truth": 289,
+  "keyframes_culled_by_vsgraphs": 3,
+  "objects": 68,
+  "object_shift_by_corrections_cm": {
+   "median": 0.6,
+   "max": 3.3
+  },
+  "object_error_with_first_poses_cm": {
+   "median": 1.8,
+   "max": 7.3
+  },
+  "object_error_after_reanchoring_cm": {
+   "median": 1.4,
+   "max": 5.8
+  }
+ },
+ "playback": "rate 1.0"
+}

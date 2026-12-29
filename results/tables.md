@@ -39,6 +39,18 @@ The cross-check of the dataset's list against its own masks and depth found: Pic
 | YOLOE masks | Geometry + label | 88 / 83 | 40 / 40 | 36 / 21 | 12 / 16 | 0 / 0 |
 | YOLOE masks | Geometry + appearance | 86 / 84 | 40 / 40 | 34 / 25 | 12 / 13 | 1 / 0 |
 
+## Moved objects and their lookalikes
+
+| Moved object | Most similar other object (true masks) | Similarity to itself, true masks | to the best other object | Similarity to itself, YOLOE masks | to the best other object |
+|---|---|---|---|---|---|
+| Chair b | Chair a | 0.978 | 0.970 | 0.983 | 0.971 |
+| Chair a | Chair b | 0.961 | 0.971 | 0.958 | 0.975 |
+| Cup c | Plate c | 0.980 | 0.946 | 0.974 | 0.912 |
+| Floor Lamp a | Bed table a | 0.968 | 0.843 | 0.975 | 0.815 |
+| Sofa a | Coffee table a | 0.941 | 0.878 | 0.959 | 0.873 |
+| Picture f | Picture d | 0.949 | 0.964 | 0.954 | 0.966 |
+| Picture d | Picture f | 0.985 | 0.973 | 0.987 | 0.975 |
+
 ## Every changed object, true masks
 
 | Object | Truth | Shift | Observable | Geometry | Geometry + label | Geometry + appearance |
