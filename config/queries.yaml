@@ -1,0 +1,20 @@
+# Search queries, written down before any of them was run on visit 2.
+# expected: dataset names (without "SM_") that count as a correct answer. Used for scoring only.
+- {text: "a floor lamp", kind: name, expected: [Floor Lamp a]}
+- {text: "a sofa", kind: name, expected: [Sofa a]}
+- {text: "a laptop", kind: name, expected: [Laptop a]}
+- {text: "a coffee machine", kind: name, expected: [Coffee Machine a]}
+- {text: "a wall clock", kind: name, expected: [Wall Clock a]}
+- {text: "a television", kind: name, expected: [TV a]}
+- {text: "a remote control", kind: name, expected: [Remote a]}
+- {text: "a black office chair", kind: description, expected: [Office Chair base a]}
+- {text: "a white coffee cup", kind: description, expected: [Cup a, Cup c]}
+- {text: "an orange cushion", kind: description, expected: [Sofa a], note: "the cushion is part of the sofa in the dataset, so this one is checked by eye"}
+- {text: "a small green plant", kind: description, expected: [Plant a, Decor b]}
+- {text: "a round wooden table", kind: description, expected: [Table a]}
+- {text: "something to read", kind: use, expected: [Journal a, Journal c, Stack of Books a, Stack of Books b, Stack of Books c, Stack of Books d, Stack of Books e, Stack of Books f]}
+- {text: "something to sit on", kind: use, expected: [Chair a, Chair b, Sofa a, Office Chair base a]}
+- {text: "something to make coffee with", kind: use, expected: [Coffee Machine a]}
+- {text: "a place to sleep", kind: use, expected: [Bed b]}
+- {text: "something that tells the time", kind: use, expected: [Wall Clock a, Digital Clock a]}
+- {text: "a dog", kind: absent, expected: [], note: "not in the apartment: search always returns something"}

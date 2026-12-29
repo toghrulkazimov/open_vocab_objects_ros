@@ -60,3 +60,9 @@ def test_map_quality_finds_duplicates_and_mixtures():
     m = [with_truth(1, [5, 5, 5]), with_truth(1, [5, 5, 5]), with_truth(3, [6, 6, 7, 7]), with_truth(4, [5, 5], x=3.0)]
     q = map_quality(m)
     assert q["objects"] == 4 and q["duplicates"] == 1 and q["wrongly_merged"] == 1 and q["separate_parts"] == 1
+
+
+def test_an_object_whose_other_half_went_to_a_wrong_partner_says_so():
+    a, b = visit(obj(1, 1), obj(2, 2)), visit(obj(1, 1))
+    r = score_changes(a, b, [Change(GONE, 1), Change(MOVED, 2, 1)], {1: "moved"})
+    assert r["objects"][0]["outcome"] == "not paired: gone in map 1, paired with another object in map 2"

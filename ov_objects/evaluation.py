@@ -128,4 +128,6 @@ def score_changes(first, second, changes, truth):
 def _say(c):
     if c.status in (GONE, NEW):
         return c.status
+    if c.first is not None and c.second is not None:
+        return "paired with another object"
     return f"not re-observed ({c.reason})"
