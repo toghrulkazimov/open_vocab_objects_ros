@@ -2,7 +2,7 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, NotEqualsSubstitution, OrSubstitution, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -34,6 +34,9 @@ def generate_launch_description():
     sim = {"use_sim_time": ParameterValue(LaunchConfiguration("use_sim_time"), value_type=bool)}
     text = {k: ParameterValue(LaunchConfiguration(k), value_type=str) for k in TEXT}
     true_poses = IfCondition(LaunchConfiguration("true_poses"))
+    # Without vS-Graphs (true poses, or a saved map) nobody else publishes world -> map, and RViz would show nothing.
+    alone = IfCondition(OrSubstitution(LaunchConfiguration("true_poses"),
+                                       NotEqualsSubstitution(LaunchConfiguration("load_map"), "")))
     return LaunchDescription(args + [
         Node(package="open_vocab_objects_ros", executable="object_mapper.py", name="object_mapper",
              output="screen", parameters=[sim, text]),
@@ -42,7 +45,7 @@ def generate_launch_description():
              parameters=[sim, {"pose_topic": LaunchConfiguration("true_pose_topic"),
                                "keyframe_topic": LaunchConfiguration("keyframe_topic")}]),
         # vS-Graphs publishes this transform itself: a map frame with z up.
-        Node(package="tf2_ros", executable="static_transform_publisher", name="world_to_map", condition=true_poses,
+        Node(package="tf2_ros", executable="static_transform_publisher", name="world_to_map", condition=alone,
              arguments=["--frame-id", "world", "--child-frame-id", "map",
                         "--qx", "0.5", "--qy", "-0.5", "--qz", "0.5", "--qw", "0.5"]),
         Node(package="rviz2", executable="rviz2", name="rviz_objects", condition=IfCondition(LaunchConfiguration("launch_rviz")),
